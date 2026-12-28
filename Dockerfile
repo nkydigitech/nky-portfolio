@@ -1,18 +1,6 @@
-# ═══════════════════════════════════════
-# Nky Digitech Portfolio — Dockerfile
-# Nginx serves the static site
-# ═══════════════════════════════════════
-
 FROM nginx:alpine
-
-# Copy the portfolio files into nginx's web root
-COPY . /usr/share/nginx/html
-
-# Copy custom nginx config
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Expose port 80
-EXPOSE 80
-
-# nginx runs in the foreground
-CMD ["nginx", "-g", "daemon off;"]
+COPY index.html /usr/share/nginx/html/
+COPY src/css/style.css /usr/share/nginx/html/src/css/
+COPY src/js/main.js /usr/share/nginx/html/src/js/
+COPY src/images/mark.svg src/images/nkechi.webp /usr/share/nginx/html/src/images/
